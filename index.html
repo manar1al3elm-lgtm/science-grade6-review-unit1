@@ -1,0 +1,492 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>مراجعة تفاعلية — علوم سادس (الوحدة الأولى 1-1 إلى 1-6)</title>
+<style>
+  :root{
+    --bg:#0f172a;           /* slate-900 */
+    --card:#111827;         /* gray-900 */
+    --muted:#94a3b8;        /* slate-400 */
+    --text:#e5e7eb;         /* gray-200 */
+    --brand:#22d3ee;        /* cyan-400 */
+    --brand-2:#38bdf8;      /* sky-400 */
+    --ok:#22c55e;           /* green-500 */
+    --bad:#ef4444;          /* red-500 */
+    --warn:#f59e0b;         /* amber-500 */
+    --chip:#1f2937;         /* gray-800 */
+    --surface:#0b1220;      /* deep */
+  }
+  html,body{height:100%}
+  body{
+    margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, "Noto Naskh Arabic", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+    background: radial-gradient(1200px 800px at 20% -10%, rgba(56,189,248,.15), transparent 60%),
+                radial-gradient(1200px 800px at 110% 10%, rgba(34,211,238,.12), transparent 60%),
+                linear-gradient(180deg, var(--surface), var(--bg));
+    color:var(--text);
+  }
+  .container{max-width:1100px; margin:0 auto; padding:24px}
+  header{display:flex; gap:16px; align-items:center; justify-content:space-between; flex-wrap:wrap}
+  .title{font-size:clamp(22px,4vw,34px); font-weight:800; letter-spacing:.2px}
+  .subtitle{color:var(--muted); font-size:14px}
+  .card{background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)); border:1px solid rgba(148,163,184,.15); border-radius:18px; padding:18px}
+  .hero{display:grid; grid-template-columns: 1.2fr .8fr; gap:18px}
+  @media(max-width:900px){.hero{grid-template-columns:1fr}}
+  .chips{display:flex; flex-wrap:wrap; gap:8px}
+  .chip{background:var(--chip); color:var(--muted); padding:6px 10px; border-radius:999px; font-size:12px; border:1px solid rgba(148,163,184,.18)}
+  .toolbar{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+  button, .btn{
+    background:linear-gradient(180deg, var(--brand), var(--brand-2));
+    color:#001018; border:none; border-radius:12px; padding:10px 14px; font-weight:700; cursor:pointer;
+    transition: all .2s ease; box-shadow: 0 10px 24px rgba(56,189,248,.2);
+  }
+  button:hover{transform: translateY(-1px); box-shadow:0 14px 28px rgba(56,189,248,.28)}
+  .btn-ghost{background:transparent; color:var(--text); border:1px solid rgba(148,163,184,.25)}
+  .grid{display:grid; gap:16px}
+  .grid-2{grid-template-columns:1fr 1fr}
+  @media(max-width:860px){.grid-2{grid-template-columns:1fr}}
+  .section{margin-top:22px}
+  .h2{font-size:20px; font-weight:800; margin:0 0 8px}
+  .h3{font-size:16px; font-weight:800; margin:14px 0 8px}
+  .muted{color:var(--muted)}
+  details{background:rgba(148,163,184,.06); border:1px solid rgba(148,163,184,.15); border-radius:14px; padding:10px 12px}
+  summary{cursor:pointer; font-weight:800}
+  .pill{display:inline-flex; align-items:center; gap:8px; font-size:12px; background:rgba(56,189,248,.1); color:var(--brand); padding:6px 10px; border-radius:999px; border:1px dashed rgba(56,189,248,.35)}
+  .lesson{display:grid; gap:14px}
+  .facts{display:grid; gap:10px}
+  .facts li{margin:0 0 0 1.2em}
+  .qa{display:grid; gap:12px}
+  .q{background:rgba(2,6,23,.5); border:1px solid rgba(148,163,184,.18); border-radius:14px; padding:14px}
+  .q h4{margin:0 0 8px; font-size:15px}
+  .q .choices{display:grid; gap:8px}
+  .q label{display:flex; gap:8px; align-items:flex-start; padding:8px 10px; border-radius:12px; border:1px solid rgba(148,163,184,.15); background:rgba(255,255,255,.02)}
+  .q input{margin-top:4px}
+  .q .explain{font-size:13px; color:var(--muted)}
+  .result{font-weight:800}
+  .score{display:flex; gap:10px; align-items:center; margin-top:8px}
+  .score .bar{flex:1; height:10px; background:rgba(148,163,184,.18); border-radius:999px; overflow:hidden}
+  .score .bar > i{display:block; height:100%; width:0; background:linear-gradient(90deg, var(--ok), var(--brand)); transition:width .5s ease}
+  .ok{color:var(--ok)}
+  .bad{color:var(--bad)}
+  .t{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  .kbd{background:#0b1220; border:1px solid rgba(148,163,184,.25); border-bottom-width:3px; padding:2px 6px; border-radius:6px; font-weight:800}
+  .footer{margin:30px 0 10px; color:var(--muted); font-size:12px}
+  .printable{display:inline-block}
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="title">مراجعة تفاعلية — علوم الصف السادس (الوحدة الأولى 1-1 ← 1-6)</div>
+        <div class="subtitle">ملخص شامل + أسئلة تدريبية متنوعة مع الإجابات النموذجية — يعمل بدون إنترنت.</div>
+      </div>
+      <div class="toolbar">
+        <button id="startAll">بدء اختبار الوحدة</button>
+        <button class="btn-ghost printable" onclick="window.print()">طباعة / حفظ PDF</button>
+      </div>
+    </header><section class="card hero section">
+  <div>
+    <div class="h2">نظرة عامة</div>
+    <p class="muted">تشمل هذه المراجعة دروس الوحدة الأولى كاملة ما عدا الدرس 1-7 (غير داخل في الاختبار). لكل درس: ملخص سريع، نقاط أساسية، وأسئلة (اختيار من متعدد، صواب/خطأ، وأكمل) مع تصحيح فوري وشرح.</p>
+    <div class="chips" aria-label="الدروس المشمولة">
+      <span class="chip">1-1 أعضاء الجسم</span>
+      <span class="chip">1-2 القلب</span>
+      <span class="chip">1-3 دقات القلب والنبض</span>
+      <span class="chip">1-4 الرئتان والتنفس</span>
+      <span class="chip">1-5 الجهاز الهضمي</span>
+      <span class="chip">1-6 ما وظيفة الكليتين؟</span>
+    </div>
+  </div>
+  <div class="card" style="display:grid; gap:8px; align-content:start">
+    <div class="h3">نصائح سريعة</div>
+    <ul class="muted" style="margin:0 0 0 1.2em; display:grid; gap:6px">
+      <li>اقرأ الملخص ثم جرّب الأسئلة. راجع الشرح بعد التصحيح.</li>
+      <li>يمكنك إعادة المحاولة لكل سؤال أو إعادة ضبط الدرس بالكامل.</li>
+      <li>اضغط <span class="kbd">بدء اختبار الوحدة</span> لحل أسئلة كل الدروس دفعة واحدة مع نتيجة إجمالية.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section grid grid-2" id="lessons"></section>
+
+<section class="card section" id="unitExam" hidden>
+  <div class="t">
+    <div class="h2">اختبار الوحدة (جميع الدروس 1-1 → 1-6)</div>
+    <span class="pill">20 سؤالًا عشوائيًا — زمن مفتوح</span>
+  </div>
+  <div id="unitQuestions" class="qa" style="margin-top:10px"></div>
+  <div class="t" style="margin-top:12px">
+    <button id="gradeUnit">تصحيح الاختبار</button>
+    <button class="btn-ghost" id="resetUnit">إعادة ضبط</button>
+    <div class="score" id="unitScore" hidden>
+      <span class="result"></span>
+      <div class="bar"><i></i></div>
+    </div>
+  </div>
+</section>
+
+<div class="footer">© مراجعة مبنية على أهداف ومحتوى كتاب العلوم للصف السادس — الفصل الدراسي الأول. هذه الصفحة للاستخدام التعليمي.
+</div>
+
+  </div><script>
+// ===== بيانات الدروس والأسئلة =====
+// ملاحظة: تم تبسيط الصياغة بما يوافق أفكار الكتاب وأهداف "أستطيع".
+
+const LESSONS = [
+  {
+    id: '1-1',
+    title: '1-1 أعضاء الجسم',
+    summary: `التعرّف على الأعضاء الرئيسية ومواقعها ووظائفها الأساسية: الدماغ، القلب، الرئتان، الكليتان، المعدة، الأمعاء، الكبد.`,
+    facts: [
+      'الأعضاء الرئيسية تعمل معًا للمحافظة على حياة الجسم.',
+      'الدماغ يتحكم في معظم أنشطة الجسم، والقلب يضخ الدم، والرئتان تُدخلان الأكسجين.',
+      'الكليتان تنقيان الدم من الفضلات، والمعدة والأمعاء تهضمان الطعام، والكبد يعالج المغذيات.'
+    ],
+    questions: [
+      {type:'mc', q:'أي الأعضاء التالية يضخ الدم إلى جميع أجزاء الجسم؟', choices:['الدماغ','القلب','الكبد','الرئتان'], ans:1, exp:'القلب جزء رئيسي من الجهاز الدوري؛ وظيفته ضخ الدم.'},
+      {type:'tf', q:'وظيفة الرئتين إدخال الأكسجين وإخراج ثاني أكسيد الكربون.', ans:true, exp:'التنفس يزوّد الجسم بالأكسجين ويطرح ثاني أكسيد الكربون.'},
+      {type:'fitb', q:'العضوان المسؤولان عن تنقية الدم وصنع البول هما _____.', ans:['الكليتان','الكليتين'], exp:'الكليتان ترشحان الدم وتكوّنان البول.'}
+    ]
+  },
+  {
+    id: '1-2',
+    title: '1-2 القلب',
+    summary: `مكوّنات الجهاز الدوري ووظيفة كل جزء وأهمية عمله السليم.`,
+    facts: [
+      'مكونات الجهاز الدوري: القلب، الأوعية الدموية، الدم.',
+      'القلب يضخ الدم عبر الشرايين والأوردة والشعيرات الدموية.',
+      'تعطّل أحد الأجزاء يضعف توصيل الأكسجين والغذاء إلى الخلايا.'
+    ],
+    questions: [
+      {type:'mc', q:'أي مما يلي ليس من مكونات الجهاز الدوري؟', choices:['القلب','الدم','العظام','الأوعية الدموية'], ans:2, exp:'العظام ليست جزءًا من الجهاز الدوري.'},
+      {type:'tf', q:'الشرايين تعيد الدم إلى القلب دومًا.', ans:false, exp:'الأوردة هي التي تعيد الدم إلى القلب، أما الشرايين فتخرجه منه.'},
+      {type:'fitb', q:'يتحرك الدم داخل شبكة من ____ تُسمّى الشرايين والأوردة والشعيرات.', ans:['الأوعية','الأوعية الدموية'], exp:'الأوعية الدموية تنقل الدم في جميع أنحاء الجسم.'}
+    ]
+  },
+  {
+    id: '1-3',
+    title: '1-3 دقات القلب والنبض',
+    summary: `قياس النبض وعلاقة النشاط البدني بسرعة دقات القلب وتحليل النتائج بيانيًا.`,
+    facts: [
+      'يزداد النبض مع النشاط البدني لتلبية حاجة العضلات للأكسجين.',
+      'يمكن قياس النبض عند المعصم أو الرقبة (الشريان السباتي).',
+      'تكرار القياس ورسم النتائج يساعدان على ملاحظة الأنماط وتقليل الخطأ.'
+    ],
+    questions: [
+      {type:'mc', q:'عند الجري مسافة قصيرة، كيف تتغير دقات القلب غالبًا؟', choices:['تقل','تزيد','لا تتغير','تتوقف'], ans:1, exp:'النشاط يزيد الحاجة للطاقة فيزداد النبض.'},
+      {type:'tf', q:'التكرار في القياس يساعد على نتائج أكثر موثوقية.', ans:true, exp:'التكرار يقلل أثر الأخطاء المفردة.'},
+      {type:'fitb', q:'يُسجَّل النبض بعدد _____ في الدقيقة.', ans:['النبضات','الدقات'], exp:'وحدة الشيوع: دقات في الدقيقة.'}
+    ]
+  },
+  {
+    id: '1-4',
+    title: '1-4 الرئتان والتنفس',
+    summary: `أعضاء التنفس ومسار الهواء وأهمية التنفس لحياة الخلايا.`,
+    facts: [
+      'أعضاء التنفس: الأنف/الفم، القصبة الهوائية، الرئتان.',
+      'الشهيق يدخل الأكسجين إلى الرئتين، والزفير يخرج ثاني أكسيد الكربون.',
+      'تعطل التنفس يوقف تزويد الخلايا بالأكسجين.'
+    ],
+    questions: [
+      {type:'mc', q:'ما العضو الذي يمرّ عبره الهواء قبل دخوله الرئتين مباشرة؟', choices:['المريء','القصبة الهوائية','المعدة','الأمعاء'], ans:1, exp:'القصبة الهوائية قناة الهواء إلى الرئتين.'},
+      {type:'tf', q:'في الشهيق يخرج الهواء من الجسم.', ans:false, exp:'في الشهيق يدخل الهواء إلى الرئتين.'},
+      {type:'fitb', q:'عملية إخراج الهواء الغني بثاني أكسيد الكربون تُسمى _____.', ans:['الزفير'], exp:'الشهيق: دخول الهواء. الزفير: خروجه.'}
+    ]
+  },
+  {
+    id: '1-5',
+    title: '1-5 الجهاز الهضمي',
+    summary: `أعضاء الهضم ووظائفها وكيفية تحويل الطعام إلى مواد مغذية يستفيد منها الجسم.`,
+    facts: [
+      'أعضاء رئيسية: الفم، المريء، المعدة، الأمعاء الدقيقة، الأمعاء الغليظة، الكبد.',
+      'الهضم يحوّل الطعام إلى مواد أبسط تمتصها الأمعاء.',
+      'الكبد يعالج المغذيات ويخزن بعضها ويساعد على هضم الدهون (إفراز الصفراء).'
+    ],
+    questions: [
+      {type:'mc', q:'أي الأعضاء التالية يمتص معظم المغذيات؟', choices:['الفم','الأمعاء الدقيقة','المعدة','الكبد'], ans:1, exp:'الامتصاص الأساسي يتم في الأمعاء الدقيقة.'},
+      {type:'tf', q:'المريء عضو في الجهاز التنفسي.', ans:false, exp:'المريء ينقل الطعام من الفم إلى المعدة وهو جزء من الهضم.'},
+      {type:'fitb', q:'المادة التي يفرزها الكبد وتساعد على هضم الدهون تُسمّى _____.', ans:['الصفراء','العُصارة الصفراوية'], exp:'الصفراء تفتت الدهون لتسهيل هضمها.'}
+    ]
+  },
+  {
+    id: '1-6',
+    title: '1-6 ما وظيفة الكليتين؟',
+    summary: `موقع الكليتين ووظيفتهما في تنقية الدم وتكوين البول وأهمية الحفاظ عليهما.`,
+    facts: [
+      'توجد الكليتان أسفل القفص الصدري على جانبي العمود الفقري من الخلف.',
+      'الكليتان ترشحان الدم من الفضلات وتكوّنان البول.',
+      'تعطل الكليتين يراكم السموم والسوائل بالجسم.'
+    ],
+    questions: [
+      {type:'mc', q:'أين يقع موضع الكليتين تقريبًا؟', choices:['داخل الدماغ','خلف المعدة وأسفل القفص الصدري','أمام الرئتين مباشرة','في الرقبة'], ans:1, exp:'تموضعهما خلفي على جانبي العمود الفقري أسفل القفص الصدري.'},
+      {type:'tf', q:'الكليتان تساعدان الجسم على التخلص من الفضلات الذائبة في الدم.', ans:true, exp:'الوظيفة الأساسية: ترشيح الدم وصنع البول.'},
+      {type:'fitb', q:'السائل الذي يصنع في الكليتين ويُطرح خارج الجسم هو _____.', ans:['البول'], exp:'البول ناتج الترشيح وإخراج الفضلات.'}
+    ]
+  }
+];
+
+// ===== بناء واجهة كل درس =====
+const lessonsHost = document.getElementById('lessons');
+
+function el(tag, attrs={}, ...children){
+  const e = document.createElement(tag);
+  Object.entries(attrs).forEach(([k,v])=>{
+    if(k==='class') e.className=v; else if(k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k,v);
+  });
+  children.forEach(c=> e.appendChild(typeof c==='string'? document.createTextNode(c): c));
+  return e;
+}
+
+function buildLessonCard(lesson){
+  const wrap = el('section', {class:'card lesson', id:lesson.id});
+  wrap.append(
+    el('div', {class:'t'},
+      el('div', {class:'h2'}, lesson.title),
+      el('span', {class:'pill'}, 'ملخص + تدريب')
+    ),
+    el('p', {class:'muted'}, lesson.summary),
+    el('details',{},
+      el('summary',{}, 'نقاط أساسية يجب تذكرها'),
+      el('ul', {class:'facts'}, ...lesson.facts.map(f=> el('li',{}, f)))
+    )
+  );
+
+  // أسئلة
+  const qa = el('div', {class:'qa'});
+  lesson.questions.forEach((q,idx)=>{
+    const qId = `${lesson.id}-q${idx}`;
+    const card = el('div', {class:'q', 'data-type':q.type});
+    card.appendChild(el('h4',{}, `سؤال ${idx+1}: ${q.q}`));
+
+    if(q.type==='mc'){
+      const box = el('div', {class:'choices'});
+      q.choices.forEach((choice,i)=>{
+        const id = `${qId}-c${i}`;
+        const lbl = el('label',{},
+          el('input',{type:'radio', name:qId, value:i}),
+          el('span',{}, choice)
+        );
+        box.appendChild(lbl);
+      })
+      card.appendChild(box);
+    } else if(q.type==='tf'){
+      const box = el('div', {class:'choices'});
+      ['صواب','خطأ'].forEach((txt,i)=>{
+        const val = i===0; // صواب=true
+        const lbl = el('label',{},
+          el('input',{type:'radio', name:qId, value: val}),
+          el('span',{}, txt)
+        );
+        box.appendChild(lbl);
+      });
+      card.appendChild(box);
+    } else if(q.type==='fitb'){
+      card.appendChild(el('input',{type:'text', placeholder:'اكتب الإجابة هنا', style:'width:100%; padding:10px; border-radius:10px; border:1px solid rgba(148,163,184,.25); background:rgba(255,255,255,.02); color:var(--text)'}));
+    }
+
+    const explain = el('div', {class:'explain'});
+    card.appendChild(explain);
+
+    const row = el('div', {class:'t'});
+    const btnCheck = el('button', {onclick:()=> gradeQuestion(card,q)}, document.createTextNode('تحقق'));
+    const btnReset = el('button', {class:'btn-ghost', onclick:()=> resetQuestion(card)}, document.createTextNode('إعادة'));
+    row.append(btnCheck, btnReset);
+
+    const score = el('div', {class:'score'});
+    const result = el('span',{class:'result'});
+    const bar = el('div',{class:'bar'}, el('i'));
+    score.append(result, bar);
+
+    card.append(row, score);
+    qa.appendChild(card);
+  });
+
+  // أزرار عامة للدرس
+  const controls = el('div', {class:'t'});
+  const btnGrade = el('button', {onclick:()=> gradeLesson(wrap)}, 'تصحيح أسئلة الدرس');
+  const btnReset = el('button', {class:'btn-ghost', onclick:()=> resetLesson(wrap)}, 'إعادة ضبط الدرس');
+  controls.append(btnGrade, btnReset);
+
+  const score = el('div', {class:'score'});
+  score.append(el('span',{class:'result'}), el('div',{class:'bar'}, el('i')));
+
+  wrap.append(qa, controls, score);
+  return wrap;
+}
+
+LESSONS.forEach(ls => lessonsHost.appendChild(buildLessonCard(ls)));
+
+// ===== التصحيح لكل سؤال =====
+function normalize(s){
+  return (s||'').toString().trim().replace(/[\u064B-\u0652]/g,'') // حذف التشكيل
+                .replace(/ة/g,'ه')
+                .replace(/\s+/g,' ')
+                .toLowerCase();
+}
+
+function gradeQuestion(card, q){
+  let correct=false;
+  let userAns='';
+
+  if(q.type==='mc' || q.type==='tf'){
+    const checked = card.querySelector('input[type="radio"]:checked');
+    if(!checked){
+      showExplain(card, 'الرجاء اختيار إجابة أولاً.', 'warn');
+      return;
+    }
+    userAns = checked.value;
+    correct = (q.type==='mc') ? Number(userAns)===q.ans : (String(userAns)===String(q.ans));
+  } else if(q.type==='fitb'){
+    const input = card.querySelector('input[type="text"]');
+    userAns = input.value;
+    if(!userAns){ showExplain(card, 'اكتب إجابتك أولاً.', 'warn'); return; }
+    const norm = normalize(userAns);
+    correct = q.ans.some(a=> normalize(a)===norm);
+  }
+
+  showExplain(card, correct? 'إجابة صحيحة، أحسنت!':'إجابة غير صحيحة — راجع الشرح بالأسفل.', correct? 'ok':'bad', q.exp);
+  setScore(card, correct?1:0, 1);
+  card.dataset.graded = '1';
+}
+
+function resetQuestion(card){
+  card.querySelectorAll('input[type="radio"]').forEach(i=> i.checked=false);
+  const inp = card.querySelector('input[type="text"]');
+  if(inp) inp.value='';
+  showExplain(card, '');
+  setScore(card, 0, 0);
+  delete card.dataset.graded;
+}
+
+function showExplain(card, msg, tone, extra){
+  const ex = card.querySelector('.explain');
+  ex.innerHTML = msg ? `<div class="${tone||''}"><strong>${msg}</strong>${extra? '<br>'+extra:''}</div>` : '';
+}
+
+function setScore(scope, got, total){
+  const score = scope.querySelector('.score');
+  const res = score.querySelector('.result');
+  const bar = score.querySelector('.bar i');
+  score.hidden = false;
+  const pct = total? Math.round((got/total)*100): 0;
+  res.textContent = total? `${got} / ${total} — ${pct}%` : '';
+  bar.style.width = pct + '%';
+  bar.setAttribute('aria-valuenow', pct);
+}
+
+function gradeLesson(section){
+  const cards = [...section.querySelectorAll('.q')];
+  let got=0, total=0;
+  cards.forEach(c=>{
+    total++;
+    if(!c.dataset.graded){ // إن لم يصحح منفردًا
+      const idx = [...c.parentElement.children].indexOf(c);
+      const lId = section.id;
+      const q = LESSONS.find(x=> x.id===lId).questions[idx];
+      // حاول التصحيح الهادئ: إن لم يوجد اختيار/إجابة، اعتبرها خطأ
+      try{ gradeQuestion(c,q); }catch{ /* لا شيء */ }
+    }
+    const pct = c.querySelector('.bar i').style.width;
+    if(pct && parseInt(pct)===100) got++;
+  });
+  setScore(section, got, total);
+}
+
+function resetLesson(section){
+  section.querySelectorAll('.q').forEach(resetQuestion);
+  setScore(section, 0, 0);
+}
+
+// ===== اختبار الوحدة =====
+const startAllBtn = document.getElementById('startAll');
+const unitExamSec = document.getElementById('unitExam');
+const unitQHost = document.getElementById('unitQuestions');
+const gradeUnitBtn = document.getElementById('gradeUnit');
+const resetUnitBtn = document.getElementById('resetUnit');
+const unitScore = document.getElementById('unitScore');
+
+startAllBtn.addEventListener('click', ()=>{
+  const pool = LESSONS.flatMap(L=> L.questions.map((q,i)=> ({lesson:L.id, qIndex:i, data:q})));
+  const picks = shuffle(pool).slice(0,20);
+  unitQHost.innerHTML='';
+  picks.forEach((item, idx)=>{
+    const label = `${item.lesson} — سؤال ${idx+1}`;
+    const card = buildQuestionCard(`U-${idx}`, label, item.data);
+    unitQHost.appendChild(card);
+  });
+  unitExamSec.hidden = false;
+  window.scrollTo({top: unitExamSec.offsetTop - 20, behavior:'smooth'});
+});
+
+gradeUnitBtn.addEventListener('click', ()=>{
+  const cards = [...unitQHost.querySelectorAll('.q')];
+  let got=0;
+  cards.forEach(c=>{
+    const meta = JSON.parse(c.dataset.meta||'{}');
+    const q = meta.data;
+    // حاول التصحيح أو احتساب حسب الحالة الحالية
+    try{ gradeQuestion(c, q); }catch{}
+    const pct = c.querySelector('.bar i').style.width;
+    if(pct && parseInt(pct)===100) got++;
+  });
+  setScore(unitExamSec, got, cards.length);
+});
+
+resetUnitBtn.addEventListener('click', ()=>{
+  unitQHost.innerHTML='';
+  unitExamSec.hidden = true;
+  setScore(unitExamSec, 0, 0);
+});
+
+function buildQuestionCard(id, label, q){
+  const card = el('div',{class:'q', 'data-type':q.type});
+  card.dataset.meta = JSON.stringify({id, data:q});
+  card.appendChild(el('h4',{}, label + ': ' + q.q));
+
+  if(q.type==='mc'){
+    const box = el('div', {class:'choices'});
+    q.choices.forEach((choice,i)=>{
+      const lbl = el('label',{},
+        el('input',{type:'radio', name:id, value:i}),
+        el('span',{}, choice)
+      );
+      box.appendChild(lbl);
+    });
+    card.appendChild(box);
+  } else if(q.type==='tf'){
+    const box = el('div', {class:'choices'});
+    ['صواب','خطأ'].forEach((txt,i)=>{
+      const val = i===0;
+      const lbl = el('label',{},
+        el('input',{type:'radio', name:id, value: val}),
+        el('span',{}, txt)
+      );
+      box.appendChild(lbl);
+    });
+    card.appendChild(box);
+  } else if(q.type==='fitb'){
+    card.appendChild(el('input',{type:'text', placeholder:'اكتب الإجابة هنا', style:'width:100%; padding:10px; border-radius:10px; border:1px solid rgba(148,163,184,.25); background:rgba(255,255,255,.02); color:var(--text)'}));
+  }
+
+  const explain = el('div', {class:'explain'});
+  card.appendChild(explain);
+
+  const row = el('div', {class:'t'});
+  row.append(
+    el('button', {onclick:()=> gradeQuestion(card,q)}, 'تحقق'),
+    el('button', {class:'btn-ghost', onclick:()=> resetQuestion(card)}, 'إعادة')
+  );
+
+  const score = el('div', {class:'score'});
+  score.append(el('span',{class:'result'}), el('div',{class:'bar'}, el('i')));
+  card.append(row, score);
+
+  return card;
+}
+
+function shuffle(a){
+  return a.map(v=>[Math.random(), v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+}
+</script></body>
+</html>
